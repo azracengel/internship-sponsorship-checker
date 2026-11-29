@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Internship & Visa Sponsorship Checker</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f6fa;
+      color: #142844;
+      line-height: 1.7;
+    }
+
+    header {
+      background: #142844;
+      color: white;
+      padding: 80px 25px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 42px;
+      line-height: 1.2;
+      margin: 15px 0;
+    }
+
+    header p {
+      max-width: 650px;
+      margin: 20px auto;
+    }
+
+    .tag {
+      letter-spacing: 3px;
+      font-size: 13px;
+      color: #bcd5f5;
+    }
+
+    .button {
+      display: inline-block;
+      background: #2563eb;
+      color: white;
+      padding: 14px 25px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    section {
+      background: white;
+      padding: 30px;
+      margin-bottom: 25px;
+      border: 1px solid #dce3ed;
+      border-radius: 14px;
+    }
+
+    h2 {
+      margin-top: 0;
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 30px;
+      }
+
+      header {
+        padding: 50px 20px;
+      }
+
+      section {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <span class="tag">CAREER TOOLS</span>
+
+    <h1>Internship & Visa Sponsorship Checker</h1>
+
+    <p>
+      A Chrome extension designed to help international
+      students navigate internship opportunities and
+      understand work authorization requirements.
+    </p>
+
+    <a class="button"
+       href="https://github.com/azracengel/internship-sponsorship-checker">
+      View GitHub Repository
+    </a>
+  </header>
+
+  <main>
+
+    <section>
+      <h2>About the Project</h2>
+
+      <p>
+        I created this extension for myself as an
+        international student at Babson College.
+        Finding internships can be difficult when
+        visa sponsorship and work authorization
+        information are not clearly stated.
+      </p>
+
+      <p>
+        This extension makes the process easier by
+        identifying relevant information directly
+        from LinkedIn job descriptions.
+      </p>
+    </section>
+
+    <section>
+      <h2>Features</h2>
+
+      <ul>
+        <li>Detects visa sponsorship information.</li>
+        <li>Identifies CPT and OPT references.</li>
+        <li>Finds work authorization requirements.</li>
+        <li>Highlights relevant text on LinkedIn.</li>
+        <li>Suggests questions to ask recruiters.</li>
+        <li>Displays "Not specified" when no matching information is found.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>How to Install</h2>
+
+      <ol>
+        <li>Open the GitHub repository using the link above.</li>
+        <li>Click the green Code button.</li>
+        <li>Select Download ZIP.</li>
+        <li>Unzip the downloaded file.</li>
+        <li>Open Google Chrome.</li>
+        <li>Go to chrome://extensions.</li>
+        <li>Turn on Developer mode.</li>
+        <li>Click Load unpacked.</li>
+        <li>Select the folder containing manifest.json.</li>
+        <li>Pin the extension to your Chrome toolbar.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>How to Use</h2>
+
+      <ol>
+        <li>Open LinkedIn Jobs.</li>
+        <li>Select an internship posting.</li>
+        <li>Expand the full job description.</li>
+        <li>Click the Internship Checker extension icon.</li>
+        <li>Click Analyze Job Posting.</li>
+        <li>Review the results and recruiter questions.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Important Information</h2>
+
+      <p>
+        This extension uses keyword matching and does
+        not make final eligibility decisions. Always
+        confirm your work authorization eligibility
+        with the employer and your international
+        student advisor.
+      </p>
+
+      <p>
+        Job descriptions are processed locally in
+        the browser without an external AI service.
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    Created by Azra Cengel | Babson College |
+    OIM 3690 | Mini Project 4
+  </footer>
+
+</body>
+</html>
