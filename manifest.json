@@ -3,6 +3,11 @@
   "name": "Internship & Visa Sponsorship Checker",
   "version": "1.0",
   "description": "Helps international students identify visa sponsorship, CPT, OPT, and work authorization information on LinkedIn job postings.",
+  "permissions": ["activeTab"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Internship Checker"
+  },
   "content_scripts": [
     {
       "matches": ["https://www.linkedin.com/jobs/*"],

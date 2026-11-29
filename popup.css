@@ -1,0 +1,91 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 360px;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f7fb;
+  color: #18243b;
+}
+
+header {
+  background: #142c49;
+  color: white;
+  padding: 24px;
+}
+
+.tag {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #b9d4f5;
+}
+
+h1 {
+  font-size: 23px;
+  margin: 10px 0;
+}
+
+header p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #dbe6f5;
+}
+
+main {
+  padding: 18px;
+}
+
+button {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#message {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.result-card {
+  background: white;
+  padding: 14px;
+  margin-top: 12px;
+  border: 1px solid #dce3ec;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.result-card h3 {
+  font-size: 14px;
+  margin: 0 0 8px;
+}
+
+.result-card p {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 6px 0;
+}
+
+.disclaimer {
+  font-size: 11px;
+  color: #64748b;
+  line-height: 1.5;
+  margin-top: 20px;
+}
