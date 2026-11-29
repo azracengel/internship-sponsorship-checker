@@ -73,7 +73,7 @@ The extension processes job descriptions locally in the browser. It does not req
 [View Agent Instructions](AGENTS.md)
 
 
-## User Testing and Feedback
+## User test
 
 I asked Olympia, who is also an international student at Babson, to test my Chrome extension. Since she also has to consider visa sponsorship and work authorization when applying for internships, she was a relevant user for my project.
 
@@ -90,7 +90,10 @@ Based on Olympia's feedback, I updated popup.html to include a short explanation
 
 This improvement makes the results clearer and helps users avoid making incorrect assumptions about internship eligibility.
 
-## Application State Testing
+[View the improvement commit](https://github.com/azracengel/internship-sponsorship-checker/commit/db41f19)
+
+
+## Tests
 
 | State | Result |
 | --- | --- |
@@ -113,6 +116,11 @@ Through this project, I learned how HTML, CSS, JavaScript, and Chrome extensions
 I made the decisions about the purpose, features, and design of my extension. As an international student, I wanted to create something that I could actually use when applying for internships.
 
 AI helped me develop the extension, but I tested its functionality myself and used feedback from another international student to improve the user experience.
+
+One specific example of improving AI-generated code was updating popup.html after receiving feedback from Olympia. The original popup did not explain what "Not specified" meant. I used AI to help update the HTML so that users would understand that missing information does not necessarily mean they are ineligible to apply.
+
+[View the code improvement commit](https://github.com/azracengel/internship-sponsorship-checker/commit/db41f19)
+
 
 
 ## Manifest Permissions and Privacy
@@ -138,3 +146,5 @@ The content script does not run on unrelated websites.
 The extension uses keyword-based analysis rather than an external AI API. It does not require API keys, account credentials, or access to all websites.
 
 I chose to limit the permissions because the extension only needs to analyze LinkedIn job postings. This makes the extension more focused and protects user privacy.
+
+
