@@ -71,3 +71,32 @@ The extension processes job descriptions locally in the browser. It does not req
 ## Agent Instructions
 
 [View Agent Instructions](AGENTS.md)
+
+
+## User Testing and Feedback
+
+I asked Olympia, who is also an international student at Babson, to test my Chrome extension. Since she also has to consider visa sponsorship and work authorization when applying for internships, she was a relevant user for my project.
+
+### Feedback
+
+- The installation instructions were easy to follow.
+- The purpose of the extension was clear and relevant to international students.
+- The Analyze Job Posting button worked.
+- She suggested adding an explanation of what "Not specified" means because international students might incorrectly assume that they are not eligible to apply.
+
+### Improvement Based on Feedback
+
+Based on Olympia's feedback, I updated popup.html to include a short explanation that "Not specified" means the job description does not provide the information and does not necessarily mean that the student is ineligible to apply.
+
+This improvement makes the results clearer and helps users avoid making incorrect assumptions about internship eligibility.
+
+## Application State Testing
+
+| State | Result |
+| --- | --- |
+| Empty state | Passed |
+| In use state | Passed |
+| Unsupported page state | Passed |
+| Invalid input state | Passed |
+
+I also downloaded my project directly from GitHub as a ZIP file and installed it as an unpacked Chrome extension to confirm that the installation worked independently of my original development folder.
