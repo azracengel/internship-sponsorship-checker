@@ -100,3 +100,41 @@ This improvement makes the results clearer and helps users avoid making incorrec
 | Invalid input state | Passed |
 
 I also downloaded my project directly from GitHub as a ZIP file and installed it as an unpacked Chrome extension to confirm that the installation worked independently of my original development folder.
+
+
+## AI Reflection
+
+I used AI throughout this project to help me plan my Chrome extension, write code, debug errors, and improve the user experience.
+
+One of the biggest challenges I faced was getting the extension to correctly detect LinkedIn job descriptions. Initially, the Analyze Job Posting button did not work properly, and the extension could not find the job description. I worked with AI to troubleshoot these issues and tested the extension again after making changes.
+
+Through this project, I learned how HTML, CSS, JavaScript, and Chrome extensions work together. I also learned how important it is to test different application states instead of only testing when everything works correctly.
+
+I made the decisions about the purpose, features, and design of my extension. As an international student, I wanted to create something that I could actually use when applying for internships.
+
+AI helped me develop the extension, but I tested its functionality myself and used feedback from another international student to improve the user experience.
+
+
+## Manifest Permissions and Privacy
+
+My Chrome extension uses Manifest V3 and requests minimal permissions to protect user privacy.
+
+### activeTab
+
+The activeTab permission allows the extension to temporarily access the currently active browser tab when the user interacts with the extension.
+
+### Content Script
+
+The content.js script is restricted to:
+
+https://www.linkedin.com/jobs/*
+
+This allows the extension to read LinkedIn job descriptions, identify relevant work authorization information, and highlight relevant sentences.
+
+The content script does not run on unrelated websites.
+
+### Privacy
+
+The extension uses keyword-based analysis rather than an external AI API. It does not require API keys, account credentials, or access to all websites.
+
+I chose to limit the permissions because the extension only needs to analyze LinkedIn job postings. This makes the extension more focused and protects user privacy.
