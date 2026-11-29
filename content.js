@@ -4,19 +4,55 @@ const categories = {
   "Visa Sponsorship": /\bsponsor(?:ship|ed|ing|s)?\b/i,
   "CPT": /\bCPT\b|curricular practical training/i,
   "OPT": /\bOPT\b|optional practical training/i,
-  "Work Authorization": /work authorization|authorized to work|right to work|work permit/i
+  "Work Authorization": /work authorization|authorized to work|right to work|work permit|eligible to work/i
 };
 
-function analyzeJob() {
-  if (!location.pathname.startsWith("/jobs/")) {
-    return { error: "Open a LinkedIn job posting first." };
+function findJobDescription() {
+  const selectors = [
+    "#job-details",
+    ".jobs-description__content",
+    ".jobs-description-content__text",
+    ".show-more-less-html__markup",
+    ".jobs-box__html-content",
+    ".jobs-description",
+    '[data-testid="job-description"]'
+  ];
+
+  for (const selector of selectors) {
+    const elements = document.querySelectorAll(selector);
+
+    for (const element of elements) {
+      if (element.innerText?.trim().length > 50) {
+        return element;
+      }
+    }
   }
 
-  const description = document.querySelector(
-    "#job-details, .jobs-description__content, .jobs-description-content__text, .show-more-less-html__markup"
+  const headings = document.querySelectorAll(
+    "h1, h2, h3, h4, p, span, [role='heading']"
   );
 
-  if (!description || !description.innerText.trim()) {
+  for (const heading of headings) {
+    if (heading.innerText?.trim().toLowerCase() === "about the job") {
+      let container = heading.parentElement;
+
+      for (let i = 0; i < 4 && container; i++) {
+        if (container.innerText?.trim().length > 150) {
+          return container;
+        }
+
+        container = container.parentElement;
+      }
+    }
+  }
+
+  return null;
+}
+
+function analyzeJob() {
+  const description = findJobDescription();
+
+  if (!description) {
     return {
       error: "No job description found. Open a job posting and expand its description."
     };
@@ -30,7 +66,9 @@ function analyzeJob() {
   const results = {};
 
   for (const [category, pattern] of Object.entries(categories)) {
-    results[category] = sentences.filter(text => pattern.test(text));
+    results[category] = sentences.filter(
+      text => pattern.test(text)
+    );
   }
 
   highlightMatches(description);
@@ -55,33 +93,20 @@ function highlightMatches(description) {
   }
 
   nodes.forEach(node => {
-    const parts = node.textContent.split(/(?<=[.!?])\s+|\n+/);
-    const fragment = document.createDocumentFragment();
+    const text = node.textContent;
 
-    parts.forEach((part, index) => {
-      const matched = Object.values(categories).some(
-        pattern => pattern.test(part)
-      );
+    const matched = Object.values(categories).some(
+      pattern => pattern.test(text)
+    );
 
-      if (matched) {
-        const mark = document.createElement("mark");
-        mark.textContent = part;
-        mark.style.backgroundColor = "#fff0a6";
-        mark.style.color = "#222222";
-        fragment.appendChild(mark);
-      } else {
-        fragment.appendChild(document.createTextNode(part));
-      }
+    if (matched) {
+      const mark = document.createElement("mark");
 
-      if (index < parts.length - 1) {
-        fragment.appendChild(document.createTextNode(" "));
-      }
-    });
+      mark.textContent = text;
+      mark.style.backgroundColor = "#fff0a6";
+      mark.style.color = "#222222";
 
-    if (parts.some(part =>
-      Object.values(categories).some(pattern => pattern.test(part))
-    )) {
-      node.replaceWith(fragment);
+      node.replaceWith(mark);
     }
   });
 }
@@ -89,7 +114,13 @@ function highlightMatches(description) {
 chrome.runtime.onMessage.addListener(
   (message, sender, sendResponse) => {
     if (message.action === "analyzeJob") {
-      sendResponse(analyzeJob());
+      try {
+        sendResponse(analyzeJob());
+      } catch (error) {
+        sendResponse({
+          error: "Unable to read the job description. Please try again."
+        });
+      }
     }
   }
 );
