@@ -148,3 +148,13 @@ The extension uses keyword-based analysis rather than an external AI API. It doe
 I chose to limit the permissions because the extension only needs to analyze LinkedIn job postings. This makes the extension more focused and protects user privacy.
 
 
+## A Person and a Need
+
+I wish my browser would identify and highlight visa sponsorship, CPT, OPT, and work authorization information when I am on LinkedIn Jobs.
+
+I created this extension for myself, Azra Cengel, because as an international student at Babson College, I understand how difficult and time-consuming it can be to find internships that accept international students.
+
+I wanted to create a tool that would make this process easier by helping me quickly identify relevant work authorization information without having to read through every job description.
+
+I also asked my friend Olympia, who is an international student at Babson, to test the extension and provide feedback.
+
